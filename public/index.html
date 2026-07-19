@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <button id="open-btn" class="open-btn" type="button">
+        <span class="folder-ico">📁</span> Open
+      </button>
+      <div class="topbar-right">
+        <button id="toggle-sidebar" class="icon-btn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">▤</button>
+        <select id="sort" class="sort-select" aria-label="Sort order">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name-asc">Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- ============ EMPTY STATE (first screen) ============ -->
+    <div id="empty" class="empty-state" tabindex="0">
+      <svg class="dz-icon" width="60" height="60" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+        <path d="M12 11v6" />
+        <path d="M9.5 13.5 12 11l2.5 2.5" />
+      </svg>
+      <div class="dz-title">Open a folder</div>
+      <div class="dz-sub">Click here or drag &amp; drop a folder</div>
+      <button id="choose-folder" class="primary" type="button">Choose Folder</button>
+      <div id="dz-formats" class="dz-formats"></div>
+    </div>
+
+    <!-- ============ VIEWER ============ -->
+    <main id="viewer" class="hidden">
+      <aside id="sidebar" class="sidebar">
+        <div id="sidebar-title" class="sidebar-head"></div>
+        <div id="tree-viewport" class="list-viewport tree">
+          <div id="tree-sizer" class="list-sizer"></div>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="crumbbar">
+          <button id="crumb-collapse" class="icon-btn small" type="button" title="Collapse tree" aria-label="Collapse tree">⌃</button>
+          <nav id="breadcrumb" class="breadcrumb"></nav>
+        </div>
+        <div id="grid-viewport" class="grid-viewport">
+          <div id="grid-sizer" class="grid-sizer"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ STATUS BAR ============ -->
+    <footer class="statusbar">
+      <span id="status">Ready — open a folder to begin</span>
+      <span class="status-hint"><kbd>↵</kbd> play &nbsp; <kbd>Esc</kbd> close</span>
+    </footer>
+  </div>
+
+  <!-- ============ PLAYER (modal) ============ -->
+  <div id="modal" class="modal hidden">
+    <button id="modal-close" class="modal-close" type="button" aria-label="Close">✕</button>
+    <button id="modal-rotate" class="modal-rotate" type="button" aria-label="Rotate video" title="Rotate (R)">⟳</button>
+    <button id="modal-prev" class="modal-nav modal-prev" type="button" aria-label="Previous video" title="Previous (←)">‹</button>
+    <video id="video" controls playsinline></video>
+    <button id="modal-next" class="modal-nav modal-next" type="button" aria-label="Next video" title="Next (→)">›</button>
+    <div id="now-playing" class="now-playing">Select a video to play</div>
+  </div>
+
+  <script type="module">
+    import { VIDEO_FORMATS } from './js/videoTypes.js';
+    document.getElementById('dz-formats').textContent = VIDEO_FORMATS;
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

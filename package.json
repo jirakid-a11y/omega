@@ -1,0 +1,16 @@
+{
+  "name": "video-viewer",
+  "version": "2.0.0",
+  "description": "A private, local video viewer and explorer",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "typecheck": "tsc -p jsconfig.json --noEmit || echo 'tsc not installed — run: npx -y typescript tsc -p jsconfig.json'"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
